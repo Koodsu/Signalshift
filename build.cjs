@@ -1,0 +1,6 @@
+const fs=require('fs')
+process.chdir(__dirname)
+const read=n=>fs.readFileSync(n,'utf8')
+const html=[read('page.html'),read('city.js'),read('engine.js'),read('gps.js'),read('adaptive.js'),'const selection='+read('selection.json')+';', 'const gpsData='+JSON.stringify(read('results.csv'))+';',read('policy.js'),'const benchmarkData='+JSON.stringify(read('tune.csv'))+';', 'const checkData='+JSON.stringify(read('crosscheck.csv'))+';','const cityCheck='+JSON.stringify(read('sumo-city.csv'))+';',read('view.js'),read('panel.js'),read('outro.js'),read('app.js'),'</script></html>'].join('\n')
+new Function(html.split('<script>')[1].split('</script>')[0])
+fs.writeFileSync('Signalshift.html',html)
